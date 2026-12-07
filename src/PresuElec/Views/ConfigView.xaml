@@ -1,0 +1,147 @@
+<UserControl x:Class="PresuElec.Views.ConfigView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+
+            <!-- Empresa -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Datos de tu empresa" Style="{StaticResource H2}"/>
+                    <TextBlock Text="Se usan en el encabezado de los presupuestos exportados. Son opcionales y quedan solo en este PC."
+                               Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,14"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="1*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,12,10">
+                            <TextBlock Text="Nombre o razón social" Style="{StaticResource Label}"/>
+                            <TextBox x:Name="TxtNombre"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="0,0,0,10">
+                            <TextBlock Text="RUT" Style="{StaticResource Label}"/>
+                            <TextBox x:Name="TxtRut"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="Giro" Style="{StaticResource Label}"/>
+                        <TextBox x:Name="TxtGiro"/>
+                    </StackPanel>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="1*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,12,10">
+                            <TextBlock Text="Dirección" Style="{StaticResource Label}"/>
+                            <TextBox x:Name="TxtDireccion"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="0,0,0,10">
+                            <TextBlock Text="Comuna / ciudad" Style="{StaticResource Label}"/>
+                            <TextBox x:Name="TxtComuna"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,12,10">
+                            <TextBlock Text="Teléfono" Style="{StaticResource Label}"/>
+                            <TextBox x:Name="TxtTelefono"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="0,0,12,10">
+                            <TextBlock Text="Email" Style="{StaticResource Label}"/>
+                            <TextBox x:Name="TxtEmail"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Margin="0,0,0,10">
+                            <TextBlock Text="Sitio web" Style="{StaticResource Label}"/>
+                            <TextBox x:Name="TxtWeb"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="130"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                            <TextBlock Text="Logo (opcional)" Style="{StaticResource Label}"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="TxtLogo" Grid.Column="0"/>
+                                <Button Grid.Column="1" Style="{StaticResource BtnGhost}" Content="Buscar..." Click="BuscarLogo_Click" Margin="8,0,0,0"/>
+                            </Grid>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Validez (días)" Style="{StaticResource Label}"/>
+                            <TextBox x:Name="TxtValidez"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Button Style="{StaticResource BtnPrimary}" Content="Guardar datos de la empresa" Click="Guardar_Click"
+                            HorizontalAlignment="Left" Margin="0,16,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Grid Margin="0,14,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Respaldos -->
+                <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,14,0">
+                    <StackPanel>
+                        <TextBlock Text="Datos y respaldos" Style="{StaticResource H2}"/>
+                        <TextBlock Text="Tu base de datos es un archivo local. Respalda con frecuencia y guárdalo en un lugar seguro."
+                                   Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,10"/>
+
+                        <TextBlock Text="Ubicación de la base de datos" Style="{StaticResource Label}"/>
+                        <TextBox x:Name="TxtRutaDb" IsReadOnly="True" Margin="0,0,0,10"/>
+
+                        <StackPanel Orientation="Horizontal">
+                            <Button Style="{StaticResource BtnGhost}" Content="Abrir carpeta" Click="AbrirCarpeta_Click" Margin="0,0,8,0"/>
+                            <Button Style="{StaticResource BtnSecondary}" Content="Crear respaldo" Click="Respaldar_Click" Margin="0,0,8,0"/>
+                            <Button Style="{StaticResource BtnGhost}" Content="Restaurar respaldo" Click="Restaurar_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Privacidad -->
+                <Border Grid.Column="1" Style="{StaticResource Card}" Background="#F2F9F4" BorderBrush="#CDE8D6">
+                    <StackPanel>
+                        <TextBlock Text="Privacidad y funcionamiento" Style="{StaticResource H2}" Foreground="{StaticResource Success}"/>
+                        <TextBlock TextWrapping="Wrap" Style="{StaticResource Muted}" Margin="0,6,0,0"
+                                   Text="• VM Electric funciona 100% sin internet. No hay cuentas, registro ni telemetría.&#10;&#10;• Tus precios, clientes y presupuestos se guardan únicamente en este computador.&#10;&#10;• Los catálogos que puedes vender o importar contienen solo precios y APUs. Nunca incluyen clientes ni proyectos.&#10;&#10;• Los paquetes de catálogo están cifrados con AES-256-GCM y requieren la clave de licencia para importarse."/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Zona de riesgo -->
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0" BorderBrush="#F0C9C4" Background="#FFF7F6">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="Zona de riesgo" Style="{StaticResource H2}" Foreground="{StaticResource Danger}"/>
+                        <TextBlock Text="Borra todos los precios, APUs, clientes y presupuestos de este equipo. Crea un respaldo antes de continuar."
+                                   Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <Button Style="{StaticResource BtnDanger}" Content="Borrar todos los datos" Click="BorrarTodo_Click"
+                            HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+
+            <TextBlock x:Name="LblVersion" Style="{StaticResource Muted}" HorizontalAlignment="Center" Margin="0,18,0,4"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

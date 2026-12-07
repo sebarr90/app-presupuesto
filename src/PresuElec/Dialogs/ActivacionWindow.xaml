@@ -1,0 +1,66 @@
+<Window x:Class="PresuElec.Dialogs.ActivacionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Activar VM Electric" Height="600" Width="620"
+        Icon="/Assets/vm-icono.png"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Background="{StaticResource Bg}" FontFamily="Segoe UI">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Encabezado -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,18">
+            <Image Source="/Assets/vm-logo-horizontal.png" Height="34" Stretch="Uniform"
+                   HorizontalAlignment="Left"/>
+            <TextBlock Text="Activar VM Electric" Style="{StaticResource H1}" FontSize="22" Margin="0,12,0,0"/>
+            <TextBlock Text="Ingresa la clave que te entregó el proveedor." Style="{StaticResource Muted}"/>
+        </StackPanel>
+
+        <!-- Código del equipo -->
+        <Border Grid.Row="1" Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="Código de este equipo" Style="{StaticResource Label}"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="TxtCodigoEquipo" Grid.Column="0" IsReadOnly="True"
+                             FontFamily="Consolas" FontSize="17" FontWeight="Bold"
+                             HorizontalContentAlignment="Center" Padding="9,9"/>
+                    <Button Grid.Column="1" Style="{StaticResource BtnSecondary}" Content="Copiar"
+                            Click="CopiarCodigo_Click" Margin="8,0,0,0"/>
+                </Grid>
+                <TextBlock Text="Si aún no tienes clave, envía este código a tu proveedor. La clave quedará ligada a este PC."
+                           Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Clave de activación -->
+        <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,14,0,0">
+            <StackPanel>
+                <TextBlock Text="Clave de activación" Style="{StaticResource Label}"/>
+                <TextBox x:Name="TxtClave" Height="96" AcceptsReturn="True" TextWrapping="Wrap"
+                         VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="12"
+                         VerticalContentAlignment="Top"/>
+                <TextBlock x:Name="LblError" Foreground="{StaticResource Danger}" FontSize="12"
+                           TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Grid.Row="3" Text="VM Electric funciona sin internet: la activación se verifica en este mismo PC."
+                   Style="{StaticResource Muted}" VerticalAlignment="Bottom" Margin="0,12,0,0" TextWrapping="Wrap"/>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Style="{StaticResource BtnGhost}" Content="Salir" Click="Salir_Click"
+                    IsCancel="True" Margin="0,0,8,0"/>
+            <Button Style="{StaticResource BtnPrimary}" Content="Activar" Click="Activar_Click" IsDefault="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

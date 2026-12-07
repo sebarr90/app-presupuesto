@@ -1,0 +1,97 @@
+<Window x:Class="PresuElec.Dialogs.ActivarEquipoDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Activar equipo" Height="760" Width="740"
+        Icon="/Assets/vm-icono.png"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResize"
+        MinHeight="620" MinWidth="680"
+        Background="{StaticResource Bg}" FontFamily="Segoe UI">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Encabezado -->
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="Activar un equipo" Style="{StaticResource H2}"/>
+                <TextBlock x:Name="LblLicencia" Style="{StaticResource Muted}" TextWrapping="Wrap"/>
+            </StackPanel>
+            <Border x:Name="PillCupo" Style="{StaticResource Pill}" HorizontalAlignment="Right" VerticalAlignment="Top">
+                <TextBlock x:Name="LblCupo" FontSize="11.5" FontWeight="SemiBold"/>
+            </Border>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+
+                <!-- Código del equipo del cliente -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Código del equipo del cliente" Style="{StaticResource Label}"/>
+                        <TextBox x:Name="TxtEquipo" FontFamily="Consolas" FontSize="15"
+                                 HorizontalContentAlignment="Center" Padding="9,8"/>
+                        <TextBlock Text="El cliente lo ve en la ventana de activación de su VM Electric (formato XXXX-XXXX-XXXX-XXXX)."
+                                   Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+
+                        <TextBlock Text="Notas del equipo (opcional)" Style="{StaticResource Label}" Margin="0,12,0,0"/>
+                        <TextBox x:Name="TxtNotas"/>
+
+                        <TextBlock x:Name="LblError" Foreground="{StaticResource Danger}" FontSize="12"
+                                   TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
+
+                        <Button Style="{StaticResource BtnPrimary}" Content="Generar clave de activación"
+                                Click="Generar_Click" HorizontalAlignment="Left" Margin="0,12,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Resultado -->
+                <Border x:Name="PnlResultado" Style="{StaticResource Card}" Margin="0,12,0,0"
+                        Background="#F2F9F4" BorderBrush="#CDE8D6" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Text="Clave de activación generada" Style="{StaticResource H2}" Foreground="{StaticResource Success}"/>
+                        <TextBlock x:Name="LblResultadoInfo" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,3,0,8"/>
+                        <TextBox x:Name="TxtClave" IsReadOnly="True" Height="112" AcceptsReturn="True"
+                                 TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                                 FontFamily="Consolas" FontSize="11.5" VerticalContentAlignment="Top"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <Button Style="{StaticResource BtnPrimary}" Content="Copiar clave" Click="Copiar_Click" Margin="0,0,8,0"/>
+                            <Button Style="{StaticResource BtnSecondary}" Content="Guardar en archivo .txt" Click="Guardar_Click"/>
+                        </StackPanel>
+                        <TextBlock Text="Envía esta clave al cliente por el medio que prefieras. La clave solo funciona en el equipo indicado."
+                                   Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Equipos activados -->
+                <Border Style="{StaticResource Card}" Margin="0,12,0,0" Padding="0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Border Grid.Row="0" Padding="16,12" BorderBrush="{StaticResource Border}" BorderThickness="0,0,0,1">
+                            <TextBlock Text="Equipos activados en esta licencia" Style="{StaticResource H2}" FontSize="15"/>
+                        </Border>
+                        <DataGrid x:Name="GridActivaciones" Grid.Row="1" Height="150">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Equipo" Binding="{Binding EquipoCodigoVisible}" Width="*" MinWidth="180"/>
+                                <DataGridTextColumn Header="Posición" Binding="{Binding SlotTexto}" Width="90"/>
+                                <DataGridTextColumn Header="Fecha" Binding="{Binding Fecha}" Width="140"/>
+                                <DataGridTextColumn Header="Notas" Binding="{Binding Notas}" Width="160"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <TextBlock x:Name="LblSinEquipos" Grid.Row="1" Text="Aún no hay equipos activados en esta licencia."
+                                   Style="{StaticResource Muted}" Margin="16,14" VerticalAlignment="Top"/>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Style="{StaticResource BtnGhost}" Content="Cerrar" Click="Cerrar_Click" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

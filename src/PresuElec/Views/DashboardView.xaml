@@ -1,0 +1,130 @@
+<UserControl x:Class="PresuElec.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+
+            <!-- Tarjetas de resumen -->
+            <UniformGrid Columns="4">
+                <Border Style="{StaticResource Card}" Margin="0,0,12,12">
+                    <StackPanel>
+                        <TextBlock Text="Materiales" Style="{StaticResource Muted}"/>
+                        <TextBlock x:Name="TxtMateriales" Text="0" FontSize="26" FontWeight="Bold" Margin="0,4,0,0"/>
+                        <TextBlock Text="precios cargados" Style="{StaticResource Muted}" FontSize="11"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,0,12,12">
+                    <StackPanel>
+                        <TextBlock Text="Mano de obra" Style="{StaticResource Muted}"/>
+                        <TextBlock x:Name="TxtManoObra" Text="0" FontSize="26" FontWeight="Bold" Margin="0,4,0,0"/>
+                        <TextBlock Text="tarifas por hora" Style="{StaticResource Muted}" FontSize="11"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,0,12,12">
+                    <StackPanel>
+                        <TextBlock Text="Equipos" Style="{StaticResource Muted}"/>
+                        <TextBlock x:Name="TxtEquipos" Text="0" FontSize="26" FontWeight="Bold" Margin="0,4,0,0"/>
+                        <TextBlock Text="equipos y herramientas" Style="{StaticResource Muted}" FontSize="11"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="APU" Style="{StaticResource Muted}"/>
+                        <TextBlock x:Name="TxtApus" Text="0" FontSize="26" FontWeight="Bold" Margin="0,4,0,0"/>
+                        <TextBlock Text="precios unitarios" Style="{StaticResource Muted}" FontSize="11"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="Presupuestos" Style="{StaticResource Muted}"/>
+                        <TextBlock x:Name="TxtProyectos" Text="0" FontSize="26" FontWeight="Bold" Margin="0,4,0,0"/>
+                        <TextBlock Text="proyectos creados" Style="{StaticResource Muted}" FontSize="11"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="Clientes" Style="{StaticResource Muted}"/>
+                        <TextBlock x:Name="TxtClientes" Text="0" FontSize="26" FontWeight="Bold" Margin="0,4,0,0"/>
+                        <TextBlock Text="registros locales" Style="{StaticResource Muted}" FontSize="11"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="Total presupuestado" Style="{StaticResource Muted}"/>
+                        <TextBlock x:Name="TxtTotal" Text="$0" FontSize="24" FontWeight="Bold" Margin="0,4,0,0" Foreground="{StaticResource PrimaryDark}"/>
+                        <TextBlock Text="suma de proyectos" Style="{StaticResource Muted}" FontSize="11"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Catálogos" Style="{StaticResource Muted}"/>
+                        <TextBlock x:Name="TxtCatalogos" Text="0" FontSize="26" FontWeight="Bold" Margin="0,4,0,0"/>
+                        <TextBlock Text="paquetes instalados" Style="{StaticResource Muted}" FontSize="11"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <Grid Margin="0,16,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="360"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Acciones rápidas -->
+                <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,14,0">
+                    <StackPanel>
+                        <TextBlock Text="Acciones rápidas" Style="{StaticResource H2}" Margin="0,0,0,12"/>
+                        <Button Style="{StaticResource BtnPrimary}" Content="+  Nuevo presupuesto" Click="NuevoPresupuesto_Click" Margin="0,0,0,8"/>
+                        <Button Style="{StaticResource BtnSecondary}" Content="Crear un APU" Click="IrApu_Click" Margin="0,0,0,8"/>
+                        <Button Style="{StaticResource BtnSecondary}" Content="Agregar materiales" Click="IrMateriales_Click" Margin="0,0,0,8"/>
+                        <Button Style="{StaticResource BtnSecondary}" Content="Importar catálogo de precios" Click="IrCatalogos_Click" Margin="0,0,0,8"/>
+                        <Separator/>
+                        <Button Style="{StaticResource BtnGhost}" Content="Cargar datos de ejemplo" Click="Demo_Click" Margin="0,0,0,8"/>
+                        <Button Style="{StaticResource BtnGhost}" Content="Respaldar base de datos" Click="Backup_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Últimos presupuestos -->
+                <Border Grid.Column="1" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Últimos presupuestos" Style="{StaticResource H2}" Margin="0,0,0,6"/>
+                        <TextBlock x:Name="EmptyRecent" Text="Aún no has creado presupuestos. Usa el botón «Nuevo presupuesto» para comenzar."
+                                   Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                        <ItemsControl x:Name="Recents" Margin="0,4,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{StaticResource Border}" BorderThickness="0,0,0,1" Padding="0,10">
+                                        <Grid>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Nombre}" FontWeight="SemiBold" FontSize="13.5"/>
+                                                <TextBlock Text="{Binding Cliente}" Style="{StaticResource Muted}" FontSize="11.5"/>
+                                            </StackPanel>
+                                            <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding TotalTexto}" FontWeight="Bold" FontSize="14" HorizontalAlignment="Right" Foreground="{StaticResource PrimaryDark}"/>
+                                                <TextBlock Text="{Binding Detalle}" Style="{StaticResource Muted}" FontSize="11" HorizontalAlignment="Right"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Aviso privacidad -->
+            <Border Style="{StaticResource Card}" Margin="0,16,0,0" Background="#F2F9F4" BorderBrush="#CDE8D6">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="🔒" FontSize="20" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                    <StackPanel>
+                        <TextBlock Text="Privacidad por diseño" FontWeight="SemiBold" Foreground="{StaticResource Success}"/>
+                        <TextBlock Text="VM Electric funciona 100% sin internet y no recopila datos personales. Los catálogos que se venden solo contienen precios y APUs: nunca incluyen clientes, presupuestos ni información tuya."
+                                   Style="{StaticResource Muted}" TextWrapping="Wrap" MaxWidth="820" HorizontalAlignment="Left"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

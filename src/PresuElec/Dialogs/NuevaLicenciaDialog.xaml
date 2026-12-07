@@ -1,0 +1,63 @@
+<Window x:Class="PresuElec.Dialogs.NuevaLicenciaDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Nueva licencia" Height="540" Width="540"
+        Icon="/Assets/vm-icono.png"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="{StaticResource Bg}" FontFamily="Segoe UI">
+    <Grid Margin="22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="Nueva licencia de cliente" Style="{StaticResource H2}"/>
+            <TextBlock Text="Cada licencia permite activar VM Electric en un máximo de dos equipos (puedes cambiarlo abajo)."
+                       Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Margin="0,0,0,10">
+            <TextBlock Text="Cliente *" Style="{StaticResource Label}"/>
+            <TextBox x:Name="TxtCliente"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Margin="0,0,0,10">
+            <TextBlock Text="Contacto (teléfono o correo)" Style="{StaticResource Label}"/>
+            <TextBox x:Name="TxtContacto"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Margin="0,0,0,10">
+            <TextBlock Text="Máximo de equipos" Style="{StaticResource Label}"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="TxtMax" Grid.Column="0" Text="2"/>
+                <TextBlock Grid.Column="1" Text="Normalmente 2. Permite entre 1 y 10 equipos."
+                           Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="12,0,0,0" TextWrapping="Wrap"/>
+            </Grid>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Margin="0,0,0,10">
+            <TextBlock Text="Notas" Style="{StaticResource Label}"/>
+            <TextBox x:Name="TxtNotas" Height="58" AcceptsReturn="True" TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"/>
+        </StackPanel>
+
+        <TextBlock x:Name="LblError" Grid.Row="5" Foreground="{StaticResource Danger}" FontSize="12"
+                   TextWrapping="Wrap" Visibility="Collapsed" VerticalAlignment="Top"/>
+
+        <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Style="{StaticResource BtnGhost}" Content="Cancelar" Click="Cancelar_Click"
+                    IsCancel="True" Margin="0,0,8,0"/>
+            <Button Style="{StaticResource BtnPrimary}" Content="Crear licencia" Click="Crear_Click" IsDefault="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,51 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <!-- Edición por defecto: Cliente (solo importa catálogos).
+         Para la edición del vendedor: dotnet build -p:Edicion=Vendedor -->
+    <Edicion Condition="'$(Edicion)' == ''">Cliente</Edicion>
+    <DefineConstants Condition="'$(Edicion)' == 'Vendedor'">$(DefineConstants);EDICION_VENDEDOR</DefineConstants>
+    <!-- Icono del ejecutable, la barra de tareas y el título de las ventanas. -->
+    <ApplicationIcon>Assets\vm-icono.ico</ApplicationIcon>
+    <AssemblyTitle>VM Electric</AssemblyTitle>
+    <Product>VM Electric — Presupuestos de instalaciones eléctricas</Product>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="Edicion" Value="$(Edicion)" />
+  </ItemGroup>
+
+  <!-- Imágenes de marca de la aplicación (icono y logos). -->
+  <ItemGroup>
+    <Resource Include="Assets\vm-icono.png" />
+    <Resource Include="Assets\vm-icono.ico" />
+    <Resource Include="Assets\vm-logo-horizontal.png" />
+    <Resource Include="Assets\vm-logo-vertical.png" />
+  </ItemGroup>
+
+  <!-- La clave privada que firma las activaciones solo viaja con la edición Vendedor. -->
+  <ItemGroup Condition="'$(Edicion)' == 'Vendedor'">
+    <None Include="..\..\tools\vendedor.key" Link="vendedor.key"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Si se compiló el vendedor en la misma carpeta, no dejar la clave en la edición cliente. -->
+  <Target Name="QuitarClaveVendedorBuild" AfterTargets="Build" Condition="'$(Edicion)' != 'Vendedor'">
+    <Delete Files="$(OutDir)vendedor.key" />
+  </Target>
+  <Target Name="QuitarClaveVendedorPublish" AfterTargets="Publish" Condition="'$(Edicion)' != 'Vendedor'">
+    <Delete Files="$(PublishDir)vendedor.key" />
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.11" />
+    <PackageReference Include="QuestPDF" Version="2026.9.2" />
+  </ItemGroup>
+
+</Project>

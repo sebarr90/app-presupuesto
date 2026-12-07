@@ -1,0 +1,9 @@
+bin/
+obj/
+dist/
+.vs/
+*.user
+*.suo
+
+# Clave privada del vendedor: nunca debe versionarse ni distribuirse.
+tools/vendedor.key
