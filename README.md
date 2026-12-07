@@ -384,5 +384,3 @@ abierto en otro programa.
 MVP funcional para Windows con base local, APUs, presupuestos, exportación PDF/Excel/CSV,
 clientes y catálogos cifrados, en dos ediciones: vendedor (crea catálogos) y cliente
 (solo importa catálogos). Proyecto sin repositorio Git; no hay historial de versiones.
-# app-presupuesto
-# app-presupuesto
