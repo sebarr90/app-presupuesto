@@ -31,6 +31,19 @@ public partial class SeleccionarApuDialog : Window
             if (full is not null) _items.Add(full);
         }
         LblInfo.Text = $"{_items.Count} APUs disponibles";
+        ActualizarVacio();
+    }
+
+    private void ActualizarVacio()
+    {
+        var visibles = _view.Cast<Apu>().Count();
+        LblVacio.Visibility = visibles == 0 ? Visibility.Visible : Visibility.Collapsed;
+        LblVacio.Text = _items.Count == 0
+            ? "No hay APUs disponibles.\nCrea uno en Análisis de precios (APU)."
+            : "No hay APUs que coincidan con la búsqueda.";
+        LblInfo.Text = visibles == _items.Count
+            ? $"{_items.Count} APUs disponibles"
+            : $"{visibles} de {_items.Count} APUs";
     }
 
     private bool Filtro(object obj)
@@ -43,11 +56,16 @@ public partial class SeleccionarApuDialog : Window
                || a.Descripcion.Contains(t, StringComparison.OrdinalIgnoreCase);
     }
 
-    private void Filtro_Changed(object sender, TextChangedEventArgs e) => _view.Refresh();
+    private void Filtro_Changed(object sender, TextChangedEventArgs e)
+    {
+        _view.Refresh();
+        ActualizarVacio();
+    }
 
     private void Grid_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         Seleccionado = Grid.SelectedItem as Apu;
+        BtnAgregar.IsEnabled = Seleccionado is not null;
         LblSeleccion.Text = Seleccionado is null
             ? ""
             : $"Costo directo unitario: {Formato.Moneda(Seleccionado.CostoDirecto)}";

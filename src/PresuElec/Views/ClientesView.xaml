@@ -17,7 +17,7 @@
                 </Grid.ColumnDefinitions>
                 <StackPanel Grid.Column="0" Margin="0,0,14,0">
                     <TextBlock Text="Buscar cliente" Style="{StaticResource Label}"/>
-                    <TextBox x:Name="TxtBuscar" Width="280" TextChanged="Filtro_Changed"/>
+                    <TextBox x:Name="TxtBuscar" Width="280" TextChanged="Filtro_Changed" Tag="Nombre, RUT, teléfono o email"/>
                 </StackPanel>
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Bottom">
                     <Button Style="{StaticResource BtnPrimary}" Content="+  Nuevo cliente" Click="Nuevo_Click" Margin="0,0,8,0"/>
@@ -54,6 +54,9 @@
                         <DataGridTextColumn Header="Notas" Binding="{Binding Notas}" Width="200"/>
                     </DataGrid.Columns>
                 </DataGrid>
+                <TextBlock x:Name="LblVacio" Grid.Row="1" Style="{StaticResource Muted}" FontSize="12.5"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"
+                           TextWrapping="Wrap" MaxWidth="320" Margin="24" IsHitTestVisible="False" Visibility="Collapsed"/>
 
                 <Border Grid.Row="2" Background="#FFF9E6" BorderBrush="#F2E2A8" BorderThickness="0,1,0,0" Padding="16,10">
                     <TextBlock Text="Privacidad: los datos de clientes se almacenan localmente. No se envían por internet ni forman parte de los paquetes de catálogo que puedas crear o vender."

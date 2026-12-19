@@ -19,17 +19,17 @@
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" Margin="0,0,12,10">
                             <TextBlock Text="Nombre o razón social" Style="{StaticResource Label}"/>
-                            <TextBox x:Name="TxtNombre"/>
+                            <TextBox x:Name="TxtNombre" Tag="Ej: Instalaciones Eléctricas Andes SpA"/>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Margin="0,0,0,10">
                             <TextBlock Text="RUT" Style="{StaticResource Label}"/>
-                            <TextBox x:Name="TxtRut"/>
+                            <TextBox x:Name="TxtRut" Tag="Ej: 76.123.456-7"/>
                         </StackPanel>
                     </Grid>
 
                     <StackPanel Margin="0,0,0,10">
                         <TextBlock Text="Giro" Style="{StaticResource Label}"/>
-                        <TextBox x:Name="TxtGiro"/>
+                        <TextBox x:Name="TxtGiro" Tag="Ej: Instalaciones eléctricas domiciliarias"/>
                     </StackPanel>
 
                     <Grid>
@@ -39,11 +39,11 @@
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" Margin="0,0,12,10">
                             <TextBlock Text="Dirección" Style="{StaticResource Label}"/>
-                            <TextBox x:Name="TxtDireccion"/>
+                            <TextBox x:Name="TxtDireccion" Tag="Calle, número, oficina"/>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Margin="0,0,0,10">
                             <TextBlock Text="Comuna / ciudad" Style="{StaticResource Label}"/>
-                            <TextBox x:Name="TxtComuna"/>
+                            <TextBox x:Name="TxtComuna" Tag="Ej: Providencia"/>
                         </StackPanel>
                     </Grid>
 
@@ -55,22 +55,23 @@
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" Margin="0,0,12,10">
                             <TextBlock Text="Teléfono" Style="{StaticResource Label}"/>
-                            <TextBox x:Name="TxtTelefono"/>
+                            <TextBox x:Name="TxtTelefono" Tag="Ej: +56 9 1234 5678"/>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Margin="0,0,12,10">
                             <TextBlock Text="Email" Style="{StaticResource Label}"/>
-                            <TextBox x:Name="TxtEmail"/>
+                            <TextBox x:Name="TxtEmail" Tag="contacto@tuempresa.cl"/>
                         </StackPanel>
                         <StackPanel Grid.Column="2" Margin="0,0,0,10">
                             <TextBlock Text="Sitio web" Style="{StaticResource Label}"/>
-                            <TextBox x:Name="TxtWeb"/>
+                            <TextBox x:Name="TxtWeb" Tag="www.tuempresa.cl"/>
                         </StackPanel>
                     </Grid>
 
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="130"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="120"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" Margin="0,0,12,0">
                             <TextBlock Text="Logo (opcional)" Style="{StaticResource Label}"/>
@@ -79,13 +80,25 @@
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
-                                <TextBox x:Name="TxtLogo" Grid.Column="0"/>
+                                <TextBox x:Name="TxtLogo" Grid.Column="0" Tag="Ruta del archivo PNG o JPG"/>
                                 <Button Grid.Column="1" Style="{StaticResource BtnGhost}" Content="Buscar..." Click="BuscarLogo_Click" Margin="8,0,0,0"/>
                             </Grid>
                         </StackPanel>
-                        <StackPanel Grid.Column="1">
+                        <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                            <TextBlock Text="Logo actual" Style="{StaticResource Label}"/>
+                            <Border Width="104" Height="37" CornerRadius="6" Background="#F7F9FC"
+                                    BorderBrush="{StaticResource Border}" BorderThickness="1">
+                                <Grid>
+                                    <TextBlock x:Name="LblLogoVacio" Text="Sin logo" FontSize="10.5"
+                                               Foreground="{StaticResource MutedBrush}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <Image x:Name="ImgLogo" Margin="4" Stretch="Uniform" Visibility="Collapsed"/>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
                             <TextBlock Text="Validez (días)" Style="{StaticResource Label}"/>
-                            <TextBox x:Name="TxtValidez"/>
+                            <TextBox x:Name="TxtValidez" Tag="15"/>
                         </StackPanel>
                     </Grid>
 

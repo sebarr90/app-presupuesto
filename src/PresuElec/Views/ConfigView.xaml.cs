@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media.Imaging;
 using Microsoft.Win32;
 using PresuElec.Data;
 
@@ -28,6 +29,35 @@ public partial class ConfigView : UserControl, IRefreshable
         TxtLogo.Text = Repo.GetConfig("empresa_logo");
         TxtValidez.Text = Repo.GetConfig("presupuesto_validez", "15");
         TxtRutaDb.Text = AppPaths.DbPath;
+        ActualizarLogoPreview();
+    }
+
+    private void ActualizarLogoPreview()
+    {
+        var ruta = TxtLogo.Text?.Trim() ?? "";
+        if (ruta.Length > 0 && File.Exists(ruta))
+        {
+            try
+            {
+                var bmp = new BitmapImage();
+                bmp.BeginInit();
+                bmp.CacheOption = BitmapCacheOption.OnLoad;
+                bmp.UriSource = new Uri(ruta, UriKind.Absolute);
+                bmp.EndInit();
+                ImgLogo.Source = bmp;
+                ImgLogo.Visibility = Visibility.Visible;
+                LblLogoVacio.Visibility = Visibility.Collapsed;
+                return;
+            }
+            catch
+            {
+                // Si el archivo no es una imagen válida, se muestra el marcador vacío.
+            }
+        }
+
+        ImgLogo.Source = null;
+        ImgLogo.Visibility = Visibility.Collapsed;
+        LblLogoVacio.Visibility = Visibility.Visible;
     }
 
     private void Guardar_Click(object sender, RoutedEventArgs e)
@@ -55,7 +85,10 @@ public partial class ConfigView : UserControl, IRefreshable
             Filter = "Imágenes (*.png;*.jpg;*.jpeg)|*.png;*.jpg;*.jpeg|Todos los archivos (*.*)|*.*"
         };
         if (dlg.ShowDialog() == true)
+        {
             TxtLogo.Text = dlg.FileName;
+            ActualizarLogoPreview();
+        }
     }
 
     private void AbrirCarpeta_Click(object sender, RoutedEventArgs e)

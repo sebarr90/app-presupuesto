@@ -124,6 +124,11 @@ Notas que no se ven en los nombres:
   la aplicación.
 - **Estilos:** usa las claves de `Themes/Styles.xaml` (`Primary`, `CardBrush`,
   `MutedBrush`, `H1`, `H2`, …). Evita colores y fuentes hardcodeadas en XAML.
+  Los `TextBox` usan `Tag` como texto de ayuda (marca de agua); no lo uses para
+  otra cosa. Para acciones destructivas usa `BtnDanger` (borde rojo), no rosa.
+  El estilo implícito de `TextBlock` **no** fija `Foreground`: el color se hereda
+  de la ventana y de las plantillas (botones, chips, celdas). Si se fija ahí, el
+  texto de los botones se pierde sobre fondos de color.
 - **Archivos generados:** no edites `obj/`, `bin/`, `dist/` ni los `*.g.cs`.
 
 ## Reglas de negocio (no romper)

@@ -4,7 +4,7 @@
         Title="Nueva licencia" Height="540" Width="540"
         Icon="/Assets/vm-icono.png"
         WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
-        Background="{StaticResource Bg}" FontFamily="Segoe UI">
+        Background="{StaticResource Bg}" Foreground="{StaticResource Text}" FontFamily="Segoe UI">
     <Grid Margin="22">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -24,12 +24,12 @@
 
         <StackPanel Grid.Row="1" Margin="0,0,0,10">
             <TextBlock Text="Cliente *" Style="{StaticResource Label}"/>
-            <TextBox x:Name="TxtCliente"/>
+            <TextBox x:Name="TxtCliente" Tag="Nombre o empresa del cliente"/>
         </StackPanel>
 
         <StackPanel Grid.Row="2" Margin="0,0,0,10">
             <TextBlock Text="Contacto (teléfono o correo)" Style="{StaticResource Label}"/>
-            <TextBox x:Name="TxtContacto"/>
+            <TextBox x:Name="TxtContacto" Tag="Ej: +56 9 1234 5678 o cliente@correo.cl"/>
         </StackPanel>
 
         <StackPanel Grid.Row="3" Margin="0,0,0,10">
@@ -48,7 +48,8 @@
         <StackPanel Grid.Row="4" Margin="0,0,0,10">
             <TextBlock Text="Notas" Style="{StaticResource Label}"/>
             <TextBox x:Name="TxtNotas" Height="58" AcceptsReturn="True" TextWrapping="Wrap"
-                     VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"/>
+                     VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"
+                     Tag="Referencia interna: fecha de pago, forma de contacto, etc."/>
         </StackPanel>
 
         <TextBlock x:Name="LblError" Grid.Row="5" Foreground="{StaticResource Danger}" FontSize="12"

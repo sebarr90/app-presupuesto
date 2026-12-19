@@ -332,8 +332,8 @@ Genera los tres formatos del presupuesto y los CSV de precios.
 
 | Método | Detalle |
 |---|---|
-| `ExportPdf` | QuestPDF, A4, márgenes de 1,4 cm. Cabecera con logo y datos de empresa, tabla de partidas, totales, observaciones y dos firmas (elaborado por / aprobado por cliente). Pie con paginación. |
-| `ExportExcel` | ClosedXML. Encabezado, datos del presupuesto, tabla con fórmula `=E*F` por fila, totales, observaciones y fila congelada. |
+| `ExportPdf` | QuestPDF, A4, márgenes de 1,2 cm. Diseño de formulario: cabecera con título, folio, badge `ORIGINAL`; logo de la empresa como marca de agua tenue en cada página; secciones numeradas con barra celeste; datos del cliente/obra con líneas punteadas; tabla compacta con encabezado repetido y filas que no se cortan entre páginas; resumen de totales en cajas con el total en amarillo; observaciones/condiciones; firmas (elaborado por / cliente). Pie con datos de la empresa y paginación. |
+| `ExportExcel` | ClosedXML. Encabezado y tabla con la misma paleta celeste, fórmula `=E*F` por fila, totales con fila final amarilla, observaciones y fila congelada. |
 | `ExportCsv` | CSV con `sep=;`, encabezados en español y totales al final. UTF-8 con BOM. |
 | `ExportPreciosCsv` | Lista de precios de un tipo (`material`, `mano_obra`, `equipo`). |
 | `ImportPreciosCsv` | Importa precios aceptando `;` o `,` y montos en formato chileno o internacional. |
@@ -504,11 +504,20 @@ prueba la firma y la activación local.
 5. El usuario elige cliente, completa datos y agrega partidas:
    - **Desde APU:** `SeleccionarApuDialog` → se copia código, descripción, unidad
      y costo directo del APU como precio unitario.
+   - **Desde catálogo:** `SeleccionarPrecioDialog` con selector de tipo
+     (materiales / mano de obra / equipos) → se copia código, nombre, unidad y
+     precio del insumo como `ProyectoItem` independiente. Sirve para presupuestar
+     materiales y mano de obra por separado cuando el APU no acomoda.
    - **Manual:** se crea un `ProyectoItem` vacío.
 6. Cada cambio de cantidad o precio recalcula totales vía `AttachItem`.
 7. Al guardar o cambiar de pantalla, `GuardarPendiente()` persiste el proyecto y
    todas sus partidas.
-8. Los botones **PDF**, **Excel** y **CSV** del editor exportan el presupuesto
+8. Al eliminar un presupuesto, `EliminarProyecto_Click` borra el registro y
+   selecciona automáticamente el siguiente de la lista (o el anterior si era el
+   último) para poder seguir eliminando sin volver a hacer clic. El borrador que
+   todavía no está en la base solo se descarta; si tiene datos sin guardar, pide
+   confirmación.
+9. Los botones **PDF**, **Excel** y **CSV** del editor exportan el presupuesto
    con `ExportService` (recibe el `Proyecto` y el nombre del cliente).
 
 ### 9.2 Editar un APU
@@ -680,6 +689,9 @@ El script usa `PRESUELEC_DATA_DIR=%TEMP%\presuelec_qa`, abre la app con
 - **Modelos:** heredan de `ObservableObject` y usan `Set`/`Raise`.
 - **Estilos:** usar claves de `Themes/Styles.xaml` (`Primary`, `CardBrush`,
   `MutedBrush`, `H1`, `H2`, etc.). Evitar colores y fuentes hardcodeadas en XAML.
+  El estilo implícito de `TextBlock` no fija `Foreground`: el color se hereda de
+  la ventana y de las plantillas. Fijarlo ahí oculta el texto de los botones
+  sobre fondos de color.
 - **Sin red:** no agregar llamadas HTTP, telemetría ni actualizaciones
   automáticas.
 - **Sin ORM ni MVVM framework:** se prioriza simplicidad y bajo acoplamiento.

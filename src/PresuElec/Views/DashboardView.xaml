@@ -10,56 +10,56 @@
                 <Border Style="{StaticResource Card}" Margin="0,0,12,12">
                     <StackPanel>
                         <TextBlock Text="Materiales" Style="{StaticResource Muted}"/>
-                        <TextBlock x:Name="TxtMateriales" Text="0" FontSize="26" FontWeight="Bold" Margin="0,4,0,0"/>
+                        <TextBlock x:Name="TxtMateriales" Text="0" FontSize="24" FontWeight="SemiBold" Margin="0,4,0,0"/>
                         <TextBlock Text="precios cargados" Style="{StaticResource Muted}" FontSize="11"/>
                     </StackPanel>
                 </Border>
                 <Border Style="{StaticResource Card}" Margin="0,0,12,12">
                     <StackPanel>
                         <TextBlock Text="Mano de obra" Style="{StaticResource Muted}"/>
-                        <TextBlock x:Name="TxtManoObra" Text="0" FontSize="26" FontWeight="Bold" Margin="0,4,0,0"/>
+                        <TextBlock x:Name="TxtManoObra" Text="0" FontSize="24" FontWeight="SemiBold" Margin="0,4,0,0"/>
                         <TextBlock Text="tarifas por hora" Style="{StaticResource Muted}" FontSize="11"/>
                     </StackPanel>
                 </Border>
                 <Border Style="{StaticResource Card}" Margin="0,0,12,12">
                     <StackPanel>
                         <TextBlock Text="Equipos" Style="{StaticResource Muted}"/>
-                        <TextBlock x:Name="TxtEquipos" Text="0" FontSize="26" FontWeight="Bold" Margin="0,4,0,0"/>
+                        <TextBlock x:Name="TxtEquipos" Text="0" FontSize="24" FontWeight="SemiBold" Margin="0,4,0,0"/>
                         <TextBlock Text="equipos y herramientas" Style="{StaticResource Muted}" FontSize="11"/>
                     </StackPanel>
                 </Border>
                 <Border Style="{StaticResource Card}" Margin="0,0,0,12">
                     <StackPanel>
                         <TextBlock Text="APU" Style="{StaticResource Muted}"/>
-                        <TextBlock x:Name="TxtApus" Text="0" FontSize="26" FontWeight="Bold" Margin="0,4,0,0"/>
+                        <TextBlock x:Name="TxtApus" Text="0" FontSize="24" FontWeight="SemiBold" Margin="0,4,0,0"/>
                         <TextBlock Text="precios unitarios" Style="{StaticResource Muted}" FontSize="11"/>
                     </StackPanel>
                 </Border>
                 <Border Style="{StaticResource Card}" Margin="0,0,12,0">
                     <StackPanel>
                         <TextBlock Text="Presupuestos" Style="{StaticResource Muted}"/>
-                        <TextBlock x:Name="TxtProyectos" Text="0" FontSize="26" FontWeight="Bold" Margin="0,4,0,0"/>
+                        <TextBlock x:Name="TxtProyectos" Text="0" FontSize="24" FontWeight="SemiBold" Margin="0,4,0,0"/>
                         <TextBlock Text="proyectos creados" Style="{StaticResource Muted}" FontSize="11"/>
                     </StackPanel>
                 </Border>
                 <Border Style="{StaticResource Card}" Margin="0,0,12,0">
                     <StackPanel>
                         <TextBlock Text="Clientes" Style="{StaticResource Muted}"/>
-                        <TextBlock x:Name="TxtClientes" Text="0" FontSize="26" FontWeight="Bold" Margin="0,4,0,0"/>
+                        <TextBlock x:Name="TxtClientes" Text="0" FontSize="24" FontWeight="SemiBold" Margin="0,4,0,0"/>
                         <TextBlock Text="registros locales" Style="{StaticResource Muted}" FontSize="11"/>
                     </StackPanel>
                 </Border>
                 <Border Style="{StaticResource Card}" Margin="0,0,12,0">
                     <StackPanel>
                         <TextBlock Text="Total presupuestado" Style="{StaticResource Muted}"/>
-                        <TextBlock x:Name="TxtTotal" Text="$0" FontSize="24" FontWeight="Bold" Margin="0,4,0,0" Foreground="{StaticResource PrimaryDark}"/>
+                        <TextBlock x:Name="TxtTotal" Text="$0" FontSize="22" FontWeight="SemiBold" Margin="0,4,0,0" Foreground="{StaticResource PrimaryDark}"/>
                         <TextBlock Text="suma de proyectos" Style="{StaticResource Muted}" FontSize="11"/>
                     </StackPanel>
                 </Border>
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
                         <TextBlock Text="Catálogos" Style="{StaticResource Muted}"/>
-                        <TextBlock x:Name="TxtCatalogos" Text="0" FontSize="26" FontWeight="Bold" Margin="0,4,0,0"/>
+                        <TextBlock x:Name="TxtCatalogos" Text="0" FontSize="24" FontWeight="SemiBold" Margin="0,4,0,0"/>
                         <TextBlock Text="paquetes instalados" Style="{StaticResource Muted}" FontSize="11"/>
                     </StackPanel>
                 </Border>
@@ -102,7 +102,12 @@
                                             </StackPanel>
                                             <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center">
                                                 <TextBlock Text="{Binding TotalTexto}" FontWeight="Bold" FontSize="14" HorizontalAlignment="Right" Foreground="{StaticResource PrimaryDark}"/>
-                                                <TextBlock Text="{Binding Detalle}" Style="{StaticResource Muted}" FontSize="11" HorizontalAlignment="Right"/>
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,3,0,0">
+                                                    <TextBlock Text="{Binding Detalle}" Style="{StaticResource Muted}" FontSize="11" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                                    <Border Style="{StaticResource EstadoChip}">
+                                                        <TextBlock Text="{Binding Estado}" Style="{StaticResource ChipText}"/>
+                                                    </Border>
+                                                </StackPanel>
                                             </StackPanel>
                                         </Grid>
                                     </Border>

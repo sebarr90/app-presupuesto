@@ -39,7 +39,7 @@ public partial class MiLicenciaView : UserControl, IRefreshable
     private void PintarEstado(bool activado)
     {
         PillEstado.Background = Color(activado ? "#E7F6EC" : "#FBE9E7");
-        LblEstado.Foreground = Color(activado ? "#1E7D4F" : "#C0392B");
+        LblEstado.Foreground = Color(activado ? "#157347" : "#B42318");
         LblEstado.Text = activado ? "Activado" : "Sin activar";
     }
 
@@ -63,13 +63,13 @@ public partial class MiLicenciaView : UserControl, IRefreshable
             var local = LicenseService.GuardarActivacion(TxtClave.Text);
             TxtClave.Clear();
             RefreshData();
-            LblMensaje.Foreground = Color("#1E7D4F");
+            LblMensaje.Foreground = Color("#157347");
             LblMensaje.Text = $"Licencia activada correctamente para {local.Cliente} ({local.UsoEquipo}).";
             LblMensaje.Visibility = Visibility.Visible;
         }
         catch (Exception ex)
         {
-            LblMensaje.Foreground = Color("#C0392B");
+            LblMensaje.Foreground = Color("#B42318");
             LblMensaje.Text = ex.Message;
             LblMensaje.Visibility = Visibility.Visible;
         }

@@ -4,7 +4,7 @@
         Title="Activar VM Electric" Height="600" Width="620"
         Icon="/Assets/vm-icono.png"
         WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
-        Background="{StaticResource Bg}" FontFamily="Segoe UI">
+        Background="{StaticResource Bg}" Foreground="{StaticResource Text}" FontFamily="Segoe UI">
     <Grid Margin="24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -48,7 +48,7 @@
                 <TextBlock Text="Clave de activación" Style="{StaticResource Label}"/>
                 <TextBox x:Name="TxtClave" Height="96" AcceptsReturn="True" TextWrapping="Wrap"
                          VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="12"
-                         VerticalContentAlignment="Top"/>
+                         VerticalContentAlignment="Top" Tag="Pega aquí la clave que te entregó el proveedor"/>
                 <TextBlock x:Name="LblError" Foreground="{StaticResource Danger}" FontSize="12"
                            TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
             </StackPanel>

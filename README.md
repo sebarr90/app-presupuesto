@@ -20,7 +20,7 @@ Todo funciona sin internet y los datos quedan únicamente en el computador del u
 | Módulo | Qué permite hacer |
 |---|---|
 | **Inicio** | Ver totales del sistema, precios, APUs, clientes y presupuestos. Cargar datos de ejemplo y respaldar la base. |
-| **Presupuestos** | Crear presupuestos por cliente, agregar partidas desde APUs o manualmente, definir GG, utilidad e IVA, indicar quién lo elaboró y exportar a PDF, Excel o CSV. Al entrar, el formulario queda en blanco para un presupuesto nuevo y los botones **PDF**, **Excel** y **CSV** se destacan con color. |
+| **Presupuestos** | Crear presupuestos por cliente, agregar partidas desde APUs, desde el catálogo de precios (materiales, mano de obra o equipos) o manualmente, definir GG, utilidad e IVA, indicar quién lo elaboró y exportar a PDF, Excel o CSV. Al entrar, el formulario queda en blanco para un presupuesto nuevo y los botones **PDF**, **Excel** y **CSV** se destacan con color. |
 | **Análisis de precios (APU)** | Armar el costo unitario de una partida con materiales, mano de obra y equipos, incluyendo % de desperdicio y % de herramienta. |
 | **Materiales / Mano de obra / Equipos** | Catálogo de precios con búsqueda, filtro por categoría, edición en línea, importación y exportación CSV. |
 | **Clientes** | Registrar datos de contacto de clientes. Nunca se incluyen en catálogos exportados. |
@@ -38,9 +38,13 @@ Todo funciona sin internet y los datos quedan únicamente en el computador del u
 
 ### Exportación
 
-- **PDF:** documento profesional con datos de la empresa, cliente, obra, detalle de
-  partidas, resumen de totales y firma con el nombre de quien elaboró el presupuesto.
-- **Excel (`.xlsx`):** planilla con el detalle y los totales del presupuesto.
+- **PDF:** documento con estilo de formulario técnico: encabezado con folio, secciones
+  numeradas con barra celeste, datos del cliente y la obra, detalle de partidas,
+  resumen de totales con el total destacado en amarillo, observaciones/condiciones y
+  firmas. El logo configurado se usa como marca de agua tenue en cada hoja y los
+  datos de la empresa aparecen en un pie fijo.
+- **Excel (`.xlsx`):** planilla con el detalle y los totales del presupuesto, con la
+  misma paleta de encabezados y total destacado.
 - **CSV:** útil para respaldos o para editar precios en otra herramienta.
 
 ---

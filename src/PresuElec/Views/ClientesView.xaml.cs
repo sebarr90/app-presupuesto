@@ -52,6 +52,10 @@ public partial class ClientesView : UserControl, IRefreshable
     {
         var visibles = _view?.Cast<Cliente>().Count() ?? 0;
         LblResumen.Text = $"{visibles} de {_items.Count} clientes";
+        LblVacio.Visibility = visibles == 0 ? Visibility.Visible : Visibility.Collapsed;
+        LblVacio.Text = _items.Count == 0
+            ? "Aún no hay clientes.\nCrea el primero con el botón de arriba."
+            : "No hay clientes que coincidan\ncon la búsqueda.";
     }
 
     private void Nuevo_Click(object sender, RoutedEventArgs e)
@@ -60,6 +64,7 @@ public partial class ClientesView : UserControl, IRefreshable
         Repo.SaveCliente(c);
         _items.Add(c);
         _view?.Refresh();
+        ActualizarResumen();
         Grid.SelectedItem = c;
         Grid.ScrollIntoView(c);
         Dispatcher.BeginInvoke(new Action(() =>

@@ -34,7 +34,7 @@ public partial class ActivarEquipoDialog : Window
 
         var completo = _activaciones.Count >= _licencia.MaxEquipos;
         PillCupo.Background = Color(completo ? "#FBE9E7" : "#E7F6EC");
-        LblCupo.Foreground = Color(completo ? "#C0392B" : "#1E7D4F");
+        LblCupo.Foreground = Color(completo ? "#B42318" : "#157347");
         LblCupo.Text = $"{_activaciones.Count} de {_licencia.MaxEquipos} equipos";
 
         LblSinEquipos.Visibility = _activaciones.Count == 0 ? Visibility.Visible : Visibility.Collapsed;

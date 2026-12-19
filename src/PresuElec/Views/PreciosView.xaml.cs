@@ -43,6 +43,12 @@ public partial class PreciosView : UserControl, IRefreshable
             TiposPrecio.Equipo => "Tipo / uso",
             _ => "Categoría"
         };
+        BtnNuevo.Content = _tipo switch
+        {
+            TiposPrecio.ManoObra => "+  Mano de obra",
+            TiposPrecio.Equipo => "+  Equipo",
+            _ => "+  Material"
+        };
     }
 
     public void RefreshData()
@@ -99,6 +105,10 @@ public partial class PreciosView : UserControl, IRefreshable
     {
         var visibles = _view?.Cast<PrecioItem>().Count() ?? 0;
         LblResumen.Text = $"{visibles} de {_items.Count} ítems";
+        LblVacio.Visibility = visibles == 0 ? Visibility.Visible : Visibility.Collapsed;
+        LblVacio.Text = _items.Count == 0
+            ? "Aún no hay registros en esta categoría.\nUsa el botón de arriba para crear el primero."
+            : "No hay resultados que coincidan\ncon la búsqueda o el filtro.";
     }
 
     private void Nuevo_Click(object sender, RoutedEventArgs e)
@@ -107,6 +117,7 @@ public partial class PreciosView : UserControl, IRefreshable
         Repo.SavePrecio(p);
         _items.Add(p);
         _view?.Refresh();
+        ActualizarResumen();
         Grid.SelectedItem = p;
         Grid.ScrollIntoView(p);
         Dispatcher.BeginInvoke(new Action(() =>

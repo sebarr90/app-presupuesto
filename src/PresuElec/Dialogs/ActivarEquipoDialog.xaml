@@ -5,7 +5,7 @@
         Icon="/Assets/vm-icono.png"
         WindowStartupLocation="CenterOwner" ResizeMode="CanResize"
         MinHeight="620" MinWidth="680"
-        Background="{StaticResource Bg}" FontFamily="Segoe UI">
+        Background="{StaticResource Bg}" Foreground="{StaticResource Text}" FontFamily="Segoe UI">
     <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -32,12 +32,13 @@
                     <StackPanel>
                         <TextBlock Text="Código del equipo del cliente" Style="{StaticResource Label}"/>
                         <TextBox x:Name="TxtEquipo" FontFamily="Consolas" FontSize="15"
-                                 HorizontalContentAlignment="Center" Padding="9,8"/>
+                                 HorizontalContentAlignment="Center" Padding="9,8"
+                                 Tag="XXXX-XXXX-XXXX-XXXX"/>
                         <TextBlock Text="El cliente lo ve en la ventana de activación de su VM Electric (formato XXXX-XXXX-XXXX-XXXX)."
                                    Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,6,0,0"/>
 
                         <TextBlock Text="Notas del equipo (opcional)" Style="{StaticResource Label}" Margin="0,12,0,0"/>
-                        <TextBox x:Name="TxtNotas"/>
+                        <TextBox x:Name="TxtNotas" Tag="Ej: oficina central, notebook del supervisor..."/>
 
                         <TextBlock x:Name="LblError" Foreground="{StaticResource Danger}" FontSize="12"
                                    TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>

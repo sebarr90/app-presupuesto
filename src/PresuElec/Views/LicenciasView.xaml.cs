@@ -67,16 +67,19 @@ public partial class LicenciasView : UserControl, IRefreshable
         LblDetalleInfo.Text = $"{licencia.Codigo}  ·  creada {licencia.FechaCreacion}{contacto}";
         LblUso.Text = $"{_activaciones.Count} de {licencia.MaxEquipos} equipos activos";
         LblUso.Foreground = (System.Windows.Media.Brush)new System.Windows.Media.BrushConverter()
-            .ConvertFromString(_activaciones.Count >= licencia.MaxEquipos ? "#C0392B" : "#1E7D4F")!;
+            .ConvertFromString(_activaciones.Count >= licencia.MaxEquipos ? "#B42318" : "#157347")!;
 
         var sinEquipos = _activaciones.Count == 0;
         GridActivaciones.Visibility = sinEquipos ? Visibility.Collapsed : Visibility.Visible;
         LblSinActivaciones.Visibility = sinEquipos ? Visibility.Visible : Visibility.Collapsed;
 
         BtnActivar.IsEnabled = true;
-        BtnLiberar.IsEnabled = !sinEquipos;
+        BtnLiberar.IsEnabled = false;
         BtnEliminar.IsEnabled = true;
     }
+
+    private void Activaciones_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        => BtnLiberar.IsEnabled = GridActivaciones.SelectedItem is Activacion;
 
     private void Nueva_Click(object sender, RoutedEventArgs e)
     {

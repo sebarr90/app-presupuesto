@@ -13,6 +13,7 @@ public class RecentItem
     public string Cliente { get; set; } = "";
     public string TotalTexto { get; set; } = "";
     public string Detalle { get; set; } = "";
+    public string Estado { get; set; } = "";
 }
 
 public partial class DashboardView : UserControl, IRefreshable
@@ -57,7 +58,8 @@ public partial class DashboardView : UserControl, IRefreshable
                         ? cn
                         : "Sin cliente asignado",
                     TotalTexto = Formato.Moneda(p.Total),
-                    Detalle = $"{p.Fecha} · {p.Estado}"
+                    Detalle = p.Fecha,
+                    Estado = p.Estado
                 });
             }
         }

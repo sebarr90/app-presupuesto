@@ -44,7 +44,12 @@ public partial class CatalogosView : UserControl, IRefreshable
         var vacio = _catalogos.Count == 0;
         LblSinCatalogos.Visibility = vacio ? Visibility.Visible : Visibility.Collapsed;
         Grid.Visibility = vacio ? Visibility.Collapsed : Visibility.Visible;
+        Grid.SelectedItem = null;
+        BtnQuitar.IsEnabled = false;
     }
+
+    private void Grid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        => BtnQuitar.IsEnabled = Grid.SelectedItem is Catalogo;
 
     private void Seleccionar_Click(object sender, RoutedEventArgs e)
     {

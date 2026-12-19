@@ -20,7 +20,7 @@
 
                 <StackPanel Grid.Column="0" Margin="0,0,14,0">
                     <TextBlock Text="Buscar" Style="{StaticResource Label}"/>
-                    <TextBox x:Name="TxtBuscar" Width="240" TextChanged="Filtro_Changed" ToolTip="Buscar por código, nombre o categoría"/>
+                    <TextBox x:Name="TxtBuscar" Width="240" TextChanged="Filtro_Changed" Tag="Código, nombre o categoría" ToolTip="Buscar por código, nombre o categoría"/>
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Margin="0,0,14,0">
@@ -29,7 +29,7 @@
                 </StackPanel>
 
                 <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Bottom">
-                    <Button Style="{StaticResource BtnPrimary}" Content="+  Nuevo" Click="Nuevo_Click" Margin="0,0,8,0"/>
+                    <Button x:Name="BtnNuevo" Style="{StaticResource BtnPrimary}" Content="+  Nuevo" Click="Nuevo_Click" Margin="0,0,8,0"/>
                     <Button Style="{StaticResource BtnGhost}" Content="Importar CSV" Click="Importar_Click" Margin="0,0,8,0"/>
                     <Button Style="{StaticResource BtnGhost}" Content="Exportar CSV" Click="Exportar_Click" Margin="0,0,8,0"/>
                     <Button x:Name="BtnEliminar" Style="{StaticResource BtnDanger}" Content="Eliminar" Click="Eliminar_Click" IsEnabled="False"/>
@@ -87,6 +87,9 @@
                         </DataGridTextColumn>
                     </DataGrid.Columns>
                 </DataGrid>
+                <TextBlock x:Name="LblVacio" Grid.Row="1" Style="{StaticResource Muted}" FontSize="12.5"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"
+                           TextWrapping="Wrap" MaxWidth="320" Margin="24" IsHitTestVisible="False" Visibility="Collapsed"/>
             </Grid>
         </Border>
     </Grid>

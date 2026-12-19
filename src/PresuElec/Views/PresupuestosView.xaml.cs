@@ -97,7 +97,15 @@ public partial class PresupuestosView : UserControl, IRefreshable
         || p.Estado != "Borrador"
         || p.Fecha != DateTime.Today.ToString("yyyy-MM-dd");
 
-    private void ActualizarContador() => LblCount.Text = $"{_proyectos.Count}";
+    private void ActualizarContador()
+    {
+        LblCount.Text = $"{_proyectos.Count}";
+        var visibles = _view?.Cast<Proyecto>().Count() ?? 0;
+        LblVacio.Visibility = visibles == 0 ? Visibility.Visible : Visibility.Collapsed;
+        LblVacio.Text = _proyectos.Count == 0
+            ? "Aún no hay presupuestos guardados.\nCrea el primero con el botón de abajo."
+            : "No hay presupuestos que coincidan\ncon la búsqueda.";
+    }
 
     private bool Filtro(object obj)
     {
@@ -110,7 +118,11 @@ public partial class PresupuestosView : UserControl, IRefreshable
                || p.Estado.Contains(t, StringComparison.OrdinalIgnoreCase);
     }
 
-    private void Filtro_Changed(object sender, TextChangedEventArgs e) => _view?.Refresh();
+    private void Filtro_Changed(object sender, TextChangedEventArgs e)
+    {
+        _view?.Refresh();
+        ActualizarContador();
+    }
 
     private void Lista_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
@@ -140,6 +152,13 @@ public partial class PresupuestosView : UserControl, IRefreshable
             CmbCliente.SelectedValue = p.ClienteId ?? 0;
             p.Recalcular();
         }
+        ActualizarVacioPartidas();
+    }
+
+    private void ActualizarVacioPartidas()
+    {
+        var vacio = _selected is null || _selected.Items.Count == 0;
+        LblVacioPartidas.Visibility = vacio ? Visibility.Visible : Visibility.Collapsed;
     }
 
     public void NuevoProyecto()
@@ -172,10 +191,20 @@ public partial class PresupuestosView : UserControl, IRefreshable
     private void EliminarProyecto_Click(object sender, RoutedEventArgs e)
     {
         if (_selected is null) return;
+
         if (_selected.Id == 0)
         {
-            // El formulario en blanco todavía no está en la base: solo se limpia.
-            NuevoBorrador();
+            // El formulario en blanco todavía no está en la base: solo se descarta.
+            if (TieneDatos(_selected) &&
+                MessageBox.Show("El presupuesto actual no está guardado.\n¿Descartar los cambios?", "Descartar borrador",
+                    MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+                return;
+
+            _ignorarSeleccion = true;
+            try { LstProyectos.SelectedItem = null; }
+            finally { _ignorarSeleccion = false; }
+
+            CargarEditor(null);
             return;
         }
 
@@ -183,6 +212,10 @@ public partial class PresupuestosView : UserControl, IRefreshable
         if (MessageBox.Show($"¿Eliminar el presupuesto \"{nombre}\"?\n\nNo se puede deshacer.", "Eliminar presupuesto",
                 MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
             return;
+
+        // Posición del elemento dentro de la lista completa para elegir el
+        // siguiente presupuesto después de borrar.
+        var indice = Math.Max(0, _proyectos.IndexOf(_selected));
 
         Repo.DeleteProyecto(_selected.Id);
         _ignorarSeleccion = true;
@@ -196,7 +229,29 @@ public partial class PresupuestosView : UserControl, IRefreshable
             _ignorarSeleccion = false;
         }
         ActualizarContador();
-        NuevoBorrador();
+
+        // Se selecciona el siguiente (o el anterior si era el último) para poder
+        // seguir eliminando presupuestos sin tener que volver a hacer clic en la lista.
+        if (_proyectos.Count > 0)
+        {
+            var siguiente = _proyectos[Math.Min(indice, _proyectos.Count - 1)];
+            CargarEditor(siguiente);
+            _ignorarSeleccion = true;
+            try
+            {
+                LstProyectos.SelectedItem = siguiente;
+                LstProyectos.ScrollIntoView(siguiente);
+            }
+            finally
+            {
+                _ignorarSeleccion = false;
+            }
+        }
+        else
+        {
+            // Sin presupuestos guardados no se crea otro borrador vacío.
+            CargarEditor(null);
+        }
     }
 
     private void Guardar_Click(object sender, RoutedEventArgs e) => GuardarProyecto(true);
@@ -269,6 +324,40 @@ public partial class PresupuestosView : UserControl, IRefreshable
         _selected.Items.Add(item);
         _selected.AttachItem(item);
         _selected.Recalcular();
+        ActualizarVacioPartidas();
+    }
+
+    private void AgregarInsumo_Click(object sender, RoutedEventArgs e)
+    {
+        if (_selected is null) return;
+
+        var dlg = new SeleccionarPrecioDialog(TiposPrecio.Material, permitirCambiarTipo: true)
+        {
+            Owner = Window.GetWindow(this)
+        };
+        if (dlg.ShowDialog() != true || dlg.Seleccionado is null) return;
+
+        // Se guarda recién con la partida confirmada, para no crear presupuestos vacíos.
+        GuardarProyecto(false);
+
+        var precio = dlg.Seleccionado;
+        var item = new ProyectoItem
+        {
+            ProyectoId = _selected.Id,
+            Orden = ProximoOrden(),
+            Codigo = precio.Codigo,
+            Descripcion = precio.Nombre,
+            Unidad = precio.Unidad,
+            Cantidad = dlg.Cantidad,
+            PrecioUnitario = precio.Precio
+        };
+        Repo.SaveProyectoItem(item);
+        _selected.Items.Add(item);
+        _selected.AttachItem(item);
+        _selected.Recalcular();
+        ActualizarVacioPartidas();
+        GridItems.SelectedItem = item;
+        GridItems.ScrollIntoView(item);
     }
 
     private void AgregarManual_Click(object sender, RoutedEventArgs e)
@@ -289,6 +378,7 @@ public partial class PresupuestosView : UserControl, IRefreshable
         _selected.Items.Add(item);
         _selected.AttachItem(item);
         _selected.Recalcular();
+        ActualizarVacioPartidas();
         GridItems.SelectedItem = item;
         GridItems.ScrollIntoView(item);
         Dispatcher.BeginInvoke(new Action(() =>
@@ -304,6 +394,7 @@ public partial class PresupuestosView : UserControl, IRefreshable
         Repo.DeleteProyectoItem(item.Id);
         _selected.Items.Remove(item);
         _selected.Recalcular();
+        ActualizarVacioPartidas();
     }
 
     private void Subir_Click(object sender, RoutedEventArgs e) => Mover(-1);

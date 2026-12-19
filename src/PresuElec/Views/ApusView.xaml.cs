@@ -46,7 +46,14 @@ public partial class ApusView : UserControl, IRefreshable
     }
 
     private void ActualizarContador()
-        => LblCount.Text = $"{_items.Count} APUs";
+    {
+        var visibles = _view?.Cast<Apu>().Count() ?? 0;
+        LblCount.Text = $"{visibles} APUs";
+        LblVacio.Visibility = visibles == 0 ? Visibility.Visible : Visibility.Collapsed;
+        LblVacio.Text = _items.Count == 0
+            ? "Aún no hay APUs.\nCrea el primero con el botón de abajo."
+            : "No hay APUs que coincidan\ncon la búsqueda.";
+    }
 
     private bool Filtro(object obj)
     {
@@ -58,7 +65,11 @@ public partial class ApusView : UserControl, IRefreshable
                || a.Descripcion.Contains(t, StringComparison.OrdinalIgnoreCase);
     }
 
-    private void Filtro_Changed(object sender, TextChangedEventArgs e) => _view?.Refresh();
+    private void Filtro_Changed(object sender, TextChangedEventArgs e)
+    {
+        _view?.Refresh();
+        ActualizarContador();
+    }
 
     private void Lista_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
@@ -83,6 +94,13 @@ public partial class ApusView : UserControl, IRefreshable
         Editor.Visibility = a is null ? Visibility.Collapsed : Visibility.Visible;
         EmptyHint.Visibility = a is null ? Visibility.Visible : Visibility.Collapsed;
         a?.Recalcular();
+        ActualizarVacioInsumos();
+    }
+
+    private void ActualizarVacioInsumos()
+    {
+        var vacio = _selected is null || _selected.Detalles.Count == 0;
+        LblVacioInsumos.Visibility = vacio ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void Nuevo_Click(object sender, RoutedEventArgs e)
@@ -199,6 +217,7 @@ public partial class ApusView : UserControl, IRefreshable
         _selected.Detalles.Add(d);
         _selected.AttachDetalle(d);
         _selected.Recalcular();
+        ActualizarVacioInsumos();
     }
 
     private void QuitarDetalle_Click(object sender, RoutedEventArgs e)
@@ -211,6 +230,7 @@ public partial class ApusView : UserControl, IRefreshable
         Repo.DeleteApuDetalle(d.Id);
         _selected.Detalles.Remove(d);
         _selected.Recalcular();
+        ActualizarVacioInsumos();
     }
 
     private void Detalle_SelectionChanged(object sender, SelectionChangedEventArgs e) { }
@@ -244,6 +264,7 @@ public partial class ApusView : UserControl, IRefreshable
             _selected.Recalcular();
         }
 
+        ActualizarVacioInsumos();
         MessageBox.Show($"Se actualizaron {n} insumos con los precios actuales del catálogo.",
             "Actualizar precios", MessageBoxButton.OK, MessageBoxImage.Information);
     }

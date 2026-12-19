@@ -4,7 +4,7 @@
         Title="Agregar insumo" Height="580" Width="860"
         Icon="/Assets/vm-icono.png"
         WindowStartupLocation="CenterOwner" Background="{StaticResource Bg}"
-        FontFamily="Segoe UI" ResizeMode="CanResize">
+        Foreground="{StaticResource Text}" FontFamily="Segoe UI" ResizeMode="CanResize">
     <Grid Margin="18">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -14,9 +14,17 @@
 
         <Border Grid.Row="0" Style="{StaticResource Card}" Padding="14,12" Margin="0,0,0,12">
             <StackPanel Orientation="Horizontal">
+                <StackPanel x:Name="PanelTipo" Margin="0,0,14,0" Visibility="Collapsed">
+                    <TextBlock Text="Tipo" Style="{StaticResource Label}"/>
+                    <ComboBox x:Name="CmbTipo" Width="170" SelectionChanged="Tipo_Changed">
+                        <ComboBoxItem Tag="material" Content="Materiales"/>
+                        <ComboBoxItem Tag="mano_obra" Content="Mano de obra"/>
+                        <ComboBoxItem Tag="equipo" Content="Equipos"/>
+                    </ComboBox>
+                </StackPanel>
                 <StackPanel Margin="0,0,14,0">
                     <TextBlock Text="Buscar insumo" Style="{StaticResource Label}"/>
-                    <TextBox x:Name="TxtBuscar" Width="320" TextChanged="Filtro_Changed"/>
+                    <TextBox x:Name="TxtBuscar" Width="320" TextChanged="Filtro_Changed" Tag="Código, nombre o categoría"/>
                 </StackPanel>
                 <StackPanel VerticalAlignment="Bottom">
                     <TextBlock x:Name="LblInfo" Text="" Style="{StaticResource Muted}"/>
@@ -25,37 +33,42 @@
         </Border>
 
         <Border Grid.Row="1" Style="{StaticResource Card}" Padding="0">
-            <DataGrid x:Name="Grid" IsReadOnly="True" MouseDoubleClick="Grid_MouseDoubleClick"
-                      SelectionChanged="Grid_SelectionChanged">
-                <DataGrid.Columns>
-                    <DataGridTextColumn Header="Código" Binding="{Binding Codigo}" Width="110"/>
-                    <DataGridTextColumn Header="Nombre" Binding="{Binding Nombre}" Width="*" MinWidth="220"/>
-                    <DataGridTextColumn Header="Categoría" Binding="{Binding Categoria}" Width="160"/>
-                    <DataGridTextColumn Header="Unidad" Binding="{Binding Unidad}" Width="80"/>
-                    <DataGridTextColumn Header="Precio" Binding="{Binding Precio, StringFormat={}{0:N0}}" Width="120">
-                        <DataGridTextColumn.ElementStyle>
-                            <Style TargetType="TextBlock">
-                                <Setter Property="HorizontalAlignment" Value="Right"/>
-                                <Setter Property="FontWeight" Value="SemiBold"/>
-                            </Style>
-                        </DataGridTextColumn.ElementStyle>
-                    </DataGridTextColumn>
-                </DataGrid.Columns>
-            </DataGrid>
+            <Grid>
+                <DataGrid x:Name="Grid" IsReadOnly="True" MouseDoubleClick="Grid_MouseDoubleClick"
+                          SelectionChanged="Grid_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Código" Binding="{Binding Codigo}" Width="110"/>
+                        <DataGridTextColumn Header="Nombre" Binding="{Binding Nombre}" Width="*" MinWidth="220"/>
+                        <DataGridTextColumn Header="Categoría" Binding="{Binding Categoria}" Width="160"/>
+                        <DataGridTextColumn Header="Unidad" Binding="{Binding Unidad}" Width="80"/>
+                        <DataGridTextColumn Header="Precio" Binding="{Binding Precio, StringFormat={}{0:N0}}" Width="120">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="HorizontalAlignment" Value="Right"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <TextBlock x:Name="LblVacio" Style="{StaticResource Muted}" FontSize="12.5"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"
+                           TextWrapping="Wrap" MaxWidth="340" Margin="24" IsHitTestVisible="False" Visibility="Collapsed"/>
+            </Grid>
         </Border>
 
         <Border Grid.Row="2" Style="{StaticResource Card}" Padding="14,12" Margin="0,12,0,0">
             <Grid>
                 <StackPanel Orientation="Horizontal">
                     <StackPanel Margin="0,0,16,0">
-                        <TextBlock Text="Cantidad por unidad de APU" Style="{StaticResource Label}"/>
+                        <TextBlock x:Name="LblCantidad" Text="Cantidad por unidad de APU" Style="{StaticResource Label}"/>
                         <TextBox x:Name="TxtCantidad" Width="140" Text="1"/>
                     </StackPanel>
-                    <TextBlock Text="Puedes ajustar la cantidad después en la tabla." Style="{StaticResource Muted}" VerticalAlignment="Bottom" Margin="0,0,0,9"/>
+                    <TextBlock x:Name="LblAyuda" Text="Puedes ajustar la cantidad después en la tabla." Style="{StaticResource Muted}" VerticalAlignment="Bottom" Margin="0,0,0,9"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">
                     <Button Style="{StaticResource BtnGhost}" Content="Cancelar" Click="Cancelar_Click" Margin="0,0,8,0"/>
-                    <Button Style="{StaticResource BtnPrimary}" Content="Agregar" Click="Aceptar_Click"/>
+                    <Button x:Name="BtnAgregar" Style="{StaticResource BtnPrimary}" Content="Agregar" Click="Aceptar_Click" IsEnabled="False"/>
                 </StackPanel>
             </Grid>
         </Border>

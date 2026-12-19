@@ -78,7 +78,7 @@
                                Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,3,0,10"/>
                     <TextBox x:Name="TxtClave" Height="86" AcceptsReturn="True" TextWrapping="Wrap"
                              VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="12"
-                             VerticalContentAlignment="Top"/>
+                             VerticalContentAlignment="Top" Tag="Pega aquí la clave de activación"/>
                     <TextBlock x:Name="LblMensaje" FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0"
                                Visibility="Collapsed"/>
                     <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
